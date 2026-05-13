@@ -404,6 +404,91 @@
   }
   .rule-text strong{color:#fff; font-weight:700}
 
+  /* ============ ALERTS ============ */
+  .alerts{
+    max-width:1280px;
+    margin:80px auto 0;
+    padding:0 32px;
+  }
+  .alerts-head{
+    margin-bottom:32px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .alerts-head h2{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:700;
+    font-size:40px;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .alerts-head h2 .accent{color:var(--red); font-style:italic; font-weight:600}
+  .alerts-head p{
+    color:var(--muted);
+    font-size:15px;
+    max-width:560px;
+  }
+  .alerts-list{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+  .alert-card{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-left:3px solid var(--red);
+    border-radius:8px;
+    padding:20px 22px;
+    display:grid;
+    grid-template-columns:36px 1fr;
+    gap:18px;
+    align-items:start;
+    transition:all .2s ease;
+  }
+  .alert-card:hover{
+    background:#fff;
+    box-shadow:var(--shadow);
+    transform:translateY(-1px);
+  }
+  .alert-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+    color:var(--red);
+    padding-top:4px;
+  }
+  .alert-body .alert-trigger{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .alert-body .alert-cond{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:600;
+    font-size:17px;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    line-height:1.35;
+    margin-bottom:14px;
+  }
+  .alert-body .alert-act-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin-bottom:4px;
+  }
+  .alert-body .alert-act{
+    font-size:14px;
+    line-height:1.5;
+    color:var(--ink-2);
+  }
+
   /* ============ FOOTER ============ */
   footer{
     border-top:1px solid var(--line);
@@ -570,6 +655,9 @@
     .rules-list{grid-template-columns:1fr; gap:0}
     .rules{padding:60px 0}
     .rules h2{font-size:32px}
+    .alerts{margin-top:60px}
+    .alerts-head h2{font-size:32px}
+    .alerts-list{grid-template-columns:1fr}
     .section-head{flex-direction:column; align-items:flex-start; gap:8px}
   }
 
@@ -598,6 +686,7 @@
       <a href="#manha">Manhã</a>
       <a href="#tarde">Tarde</a>
       <a href="#fechamento">Fechamento</a>
+      <a href="#alertas">Atenção</a>
       <a href="#regras">Regras</a>
     </nav>
   </div>
@@ -788,6 +877,61 @@
 
   </div>
 </main>
+
+<!-- ALERTS -->
+<section class="alerts" id="alertas">
+  <div class="alerts-head">
+    <h2>Pontos de <span class="accent">atenção</span>.</h2>
+    <p>Gatilhos de escalação. Quando um destes acontece, sai do fluxo normal e comunica imediatamente.</p>
+  </div>
+  <div class="alerts-list">
+    <div class="alert-card">
+      <span class="alert-num">01</span>
+      <div class="alert-body">
+        <div class="alert-trigger">Se</div>
+        <div class="alert-cond">Você solicitar algo e não obtiver resposta pelo WhatsApp.</div>
+        <div class="alert-act-label">→ Ação</div>
+        <p class="alert-act">Ligue.</p>
+      </div>
+    </div>
+    <div class="alert-card">
+      <span class="alert-num">02</span>
+      <div class="alert-body">
+        <div class="alert-trigger">Se</div>
+        <div class="alert-cond">Existem demandas atrasadas.</div>
+        <div class="alert-act-label">→ Ação</div>
+        <p class="alert-act">Contate o gestor da incorporadora e o supervisor da DWV.</p>
+      </div>
+    </div>
+    <div class="alert-card">
+      <span class="alert-num">03</span>
+      <div class="alert-body">
+        <div class="alert-trigger">Se</div>
+        <div class="alert-cond">O cliente não está utilizando todos os recursos disponíveis.</div>
+        <div class="alert-act-label">→ Ação</div>
+        <p class="alert-act">Comunique o supervisor da DWV.</p>
+      </div>
+    </div>
+    <div class="alert-card">
+      <span class="alert-num">04</span>
+      <div class="alert-body">
+        <div class="alert-trigger">Se</div>
+        <div class="alert-cond">Houve um case de sucesso.</div>
+        <div class="alert-act-label">→ Ação</div>
+        <p class="alert-act">Comunique o supervisor da DWV.</p>
+      </div>
+    </div>
+    <div class="alert-card">
+      <span class="alert-num">05</span>
+      <div class="alert-body">
+        <div class="alert-trigger">Se</div>
+        <div class="alert-cond">Alguém do time da incorporadora não está colaborando.</div>
+        <div class="alert-act-label">→ Ação</div>
+        <p class="alert-act">Comunique o gestor da incorporadora e o supervisor da DWV.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- RULES -->
 <section class="rules" id="regras">
