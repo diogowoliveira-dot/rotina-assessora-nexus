@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotina Assessora Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#E8392A;
+    --red-dark:#C7271B;
+    --ink:#0A0A0A;
+    --ink-2:#1F1F1F;
+    --muted:#6E6E6E;
+    --line:#E8E8E8;
+    --line-2:#F2F2F2;
+    --bg:#FFFFFF;
+    --bg-soft:#FAFAFA;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.06), 0 24px 60px rgba(0,0,0,0.08);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    border-bottom:1px solid var(--line);
+    background:#fff;
+    position:sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter:blur(8px);
+    background:rgba(255,255,255,0.94);
+  }
+  .header-inner{
+    max-width:1280px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand-logo{
+    height:32px;
+    width:auto;
+    object-fit:contain;
+  }
+  .brand-divider{
+    width:1px;
+    height:24px;
+    background:var(--line);
+  }
+  .brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.15;
+  }
+  .brand-text .doc-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.14em;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-bottom:2px;
+  }
+  .brand-text .doc-title{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .brand-text .doc-title .accent{color:var(--red)}
+
+  .header-nav{
+    display:flex;
+    gap:4px;
+    align-items:center;
+  }
+  .header-nav a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:6px;
+    transition:all .2s ease;
+    text-transform:uppercase;
+  }
+  .header-nav a:hover{color:var(--ink);background:var(--line-2)}
+
+  /* ============ HERO ============ */
+  .hero{
+    max-width:1280px;
+    margin:0 auto;
+    padding:80px 32px 56px;
+    display:grid;
+    grid-template-columns: 1fr auto;
+    gap:48px;
+    align-items:end;
+    border-bottom:1px solid var(--line);
+  }
+  .hero h1{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:700;
+    font-size:clamp(48px, 6vw, 84px);
+    line-height:0.95;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+  }
+  .hero h1 .accent{color:var(--red); font-style:italic; font-weight:600}
+  .hero-meta{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:16px;
+    min-width:280px;
+  }
+  .hero-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    padding:6px 10px;
+    border:1px solid var(--red);
+    border-radius:4px;
+  }
+  .hero-note{
+    font-size:13px;
+    color:var(--muted);
+    text-align:right;
+    max-width:280px;
+    line-height:1.5;
+  }
+
+  /* ============ INTRO BAR ============ */
+  .intro{
+    max-width:1280px;
+    margin:0 auto;
+    padding:40px 32px 48px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:48px;
+  }
+  .intro-block{
+    border-left:2px solid var(--red);
+    padding:4px 0 4px 16px;
+  }
+  .intro-block .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .intro-block .value{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:600;
+    font-size:18px;
+    color:var(--ink);
+    line-height:1.3;
+  }
+  .intro-block .value .red{color:var(--red)}
+
+  /* ============ TIMELINE ============ */
+  main{
+    max-width:1280px;
+    margin:0 auto;
+    padding:24px 32px 120px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin:48px 0 32px;
+    padding-bottom:20px;
+    border-bottom:1px solid var(--line);
+  }
+  .section-head h2{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:700;
+    font-size:32px;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+  }
+  .section-head .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .timeline{
+    position:relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:104px;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:var(--line);
+  }
+
+  .block{
+    display:grid;
+    grid-template-columns: 96px 1fr;
+    gap:48px;
+    padding:32px 0;
+    position:relative;
+  }
+  .block + .block{border-top:1px solid var(--line-2)}
+
+  .block-time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink);
+    line-height:1.4;
+    position:relative;
+    padding-top:4px;
+  }
+  .block-time::after{
+    content:"";
+    position:absolute;
+    right:-49px;
+    top:9px;
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:var(--red);
+    border:3px solid #fff;
+    box-shadow: 0 0 0 1px var(--red);
+  }
+  .block-time .start{display:block; font-weight:700; font-size:14px}
+  .block-time .end{display:block; color:var(--muted); margin-top:2px}
+  .block-time .dur{display:block; margin-top:8px; font-size:10px; color:var(--muted); letter-spacing:0.08em; text-transform:uppercase}
+
+  .block-content h3{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:600;
+    font-size:22px;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .block-content .block-purpose{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:20px;
+    max-width:560px;
+  }
+
+  .actions{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:10px;
+  }
+
+  .action{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:14px 16px;
+    cursor:pointer;
+    transition: all .18s ease;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    text-align:left;
+    font-family:inherit;
+    color:inherit;
+    position:relative;
+  }
+  .action:hover{
+    border-color:var(--red);
+    background:#fff;
+    box-shadow:var(--shadow);
+    transform:translateY(-1px);
+  }
+  .action .a-title{
+    font-weight:600;
+    font-size:14px;
+    line-height:1.35;
+    color:var(--ink);
+    padding-right:18px;
+  }
+  .action .a-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .action .a-tag.priority{color:var(--red)}
+  .action::after{
+    content:"→";
+    position:absolute;
+    top:14px;
+    right:14px;
+    font-size:14px;
+    color:var(--muted);
+    transition:transform .2s ease, color .2s ease;
+  }
+  .action:hover::after{
+    color:var(--red);
+    transform:translate(2px,-1px);
+  }
+
+  /* break block (lunch) */
+  .break .block-content{
+    display:flex;
+    align-items:center;
+    height:60px;
+  }
+  .break-pill{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    padding:8px 14px;
+    border:1px dashed var(--line);
+    border-radius:20px;
+  }
+  .break .block-time::after{
+    background:#fff;
+    border:1px solid var(--line);
+    box-shadow:none;
+  }
+
+  /* ============ RULES SECTION ============ */
+  .rules{
+    background:var(--ink);
+    color:#fff;
+    margin-top:80px;
+    padding:80px 0;
+  }
+  .rules-inner{
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .rules h2{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:700;
+    font-size:40px;
+    letter-spacing:-0.02em;
+    margin-bottom:8px;
+  }
+  .rules h2 .accent{color:var(--red); font-style:italic; font-weight:600}
+  .rules-sub{
+    color:rgba(255,255,255,0.6);
+    font-size:15px;
+    margin-bottom:48px;
+    max-width:560px;
+  }
+  .rules-list{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:24px 56px;
+  }
+  .rule{
+    display:flex;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .rule-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:var(--red);
+    flex-shrink:0;
+    padding-top:4px;
+    min-width:24px;
+  }
+  .rule-text{
+    font-size:15px;
+    line-height:1.55;
+    color:rgba(255,255,255,0.92);
+  }
+  .rule-text strong{color:#fff; font-weight:700}
+
+  /* ============ FOOTER ============ */
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 32px;
+    text-align:center;
+  }
+  footer .foot-inner{
+    max-width:1280px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  footer img{height:24px; opacity:.7}
+  footer p{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ============ DRAWER ============ */
+  .drawer-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(10,10,10,0.4);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease;
+    z-index:90;
+    backdrop-filter: blur(2px);
+  }
+  .drawer-overlay.open{opacity:1; pointer-events:auto}
+
+  .drawer{
+    position:fixed;
+    top:0;
+    right:0;
+    height:100%;
+    width:min(540px, 92vw);
+    background:#fff;
+    box-shadow:var(--shadow-lg);
+    z-index:100;
+    transform:translateX(100%);
+    transition:transform .32s cubic-bezier(.4,0,.2,1);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .drawer.open{transform:translateX(0)}
+
+  .drawer-head{
+    padding:24px 32px 20px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:20px;
+  }
+  .drawer-head .d-meta{
+    flex:1;
+  }
+  .drawer-head .d-time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin-bottom:10px;
+  }
+  .drawer-head .d-title{
+    font-family:'Bricolage Grotesque',serif;
+    font-weight:700;
+    font-size:26px;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    line-height:1.15;
+  }
+  .drawer-close{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    color:var(--ink);
+    transition: all .2s ease;
+    flex-shrink:0;
+  }
+  .drawer-close:hover{
+    background:var(--red);
+    color:#fff;
+    border-color:var(--red);
+  }
+
+  .drawer-body{
+    padding:28px 32px 40px;
+    overflow-y:auto;
+    flex:1;
+  }
+  .drawer-body .section-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:24px 0 10px;
+  }
+  .drawer-body .section-title:first-child{margin-top:0}
+  .drawer-body p{
+    font-size:15px;
+    line-height:1.65;
+    color:var(--ink-2);
+    margin-bottom:12px;
+  }
+  .drawer-body ul{
+    margin:8px 0 12px 0;
+    padding-left:18px;
+  }
+  .drawer-body li{
+    font-size:15px;
+    line-height:1.6;
+    color:var(--ink-2);
+    margin-bottom:6px;
+  }
+  .drawer-body .note{
+    margin-top:24px;
+    padding:14px 16px;
+    border-left:3px solid var(--red);
+    background:var(--bg-soft);
+    font-size:13px;
+    color:var(--ink-2);
+    line-height:1.55;
+  }
+  .drawer-body .source{
+    margin-top:20px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 880px){
+    .header-nav{display:none}
+    .hero{grid-template-columns:1fr; gap:24px; padding:48px 24px 36px}
+    .hero-meta{align-items:flex-start}
+    .hero-note{text-align:left}
+    .intro{grid-template-columns:1fr; gap:24px; padding:32px 24px}
+    main{padding:24px 24px 80px}
+    .block{grid-template-columns: 72px 1fr; gap:24px; padding:24px 0}
+    .timeline::before{left:78px}
+    .block-time::after{right:-31px; width:11px; height:11px}
+    .actions{grid-template-columns:1fr}
+    .rules-list{grid-template-columns:1fr; gap:0}
+    .rules{padding:60px 0}
+    .rules h2{font-size:32px}
+    .section-head{flex-direction:column; align-items:flex-start; gap:8px}
+  }
+
+  /* fade-in */
+  .fade-in{animation: fadeUp .6s ease both}
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(8px)}
+    to{opacity:1; transform:translateY(0)}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <img class="brand-logo" src="https://site.dwvapp.com.br/wp-content/uploads/2025/07/cropped-cropped-Prancheta-1@2x-8.png" alt="DWV">
+      <div class="brand-divider"></div>
+      <div class="brand-text">
+        <span class="doc-label">Documento operacional · v1</span>
+        <span class="doc-title">Rotina Assessora <span class="accent">Nexus</span></span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="#manha">Manhã</a>
+      <a href="#tarde">Tarde</a>
+      <a href="#fechamento">Fechamento</a>
+      <a href="#regras">Regras</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>O dia da<br>Assessora <span class="accent">Nexus</span>.</h1>
+  <div class="hero-meta">
+    <span class="hero-tag">Clique em qualquer ação</span>
+    <p class="hero-note">Cada bloco da rotina é clicável. Abre uma descrição detalhada do que fazer e como fazer — puxada do material operacional.</p>
+  </div>
+</section>
+
+<!-- INTRO BAR -->
+<section class="intro">
+  <div class="intro-block">
+    <div class="label">Métrica norte</div>
+    <div class="value"><span class="red">Propostas</span> geradas pelo canal</div>
+  </div>
+  <div class="intro-block">
+    <div class="label">Jornada padrão</div>
+    <div class="value">08h às 18h · almoço 12h–13h</div>
+  </div>
+  <div class="intro-block">
+    <div class="label">Princípio operante</div>
+    <div class="value">Dia fechado sem pendência de contato</div>
+  </div>
+</section>
+
+<!-- MAIN TIMELINE -->
+<main>
+
+  <div class="section-head" id="manha">
+    <h2>Manhã</h2>
+    <span class="label">08:00 — 12:00</span>
+  </div>
+
+  <div class="timeline">
+
+    <!-- 08:00 - 08:30 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">08:00</span>
+        <span class="end">08:30</span>
+        <span class="dur">30 min · leitura</span>
+      </div>
+      <div class="block-content">
+        <h3>Leitura matinal</h3>
+        <p class="block-purpose">Mapeia o que aconteceu desde ontem. Não responde ainda — só lê.</p>
+        <div class="actions" data-block="leitura"></div>
+      </div>
+    </div>
+
+    <!-- 08:30 - 09:30 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">08:30</span>
+        <span class="end">09:30</span>
+        <span class="dur">1h · resposta</span>
+      </div>
+      <div class="block-content">
+        <h3>Resposta ao urgente</h3>
+        <p class="block-purpose">Sai do reativo crítico antes de qualquer outra coisa.</p>
+        <div class="actions" data-block="resposta"></div>
+      </div>
+    </div>
+
+    <!-- 09:30 - 10:30 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">09:30</span>
+        <span class="end">10:30</span>
+        <span class="dur">1h · relatório</span>
+      </div>
+      <div class="block-content">
+        <h3>Relatório diário aos clientes</h3>
+        <p class="block-purpose">Compartilhamentos do dia anterior validados e enviados aos gerentes.</p>
+        <div class="actions" data-block="relatorio"></div>
+      </div>
+    </div>
+
+    <!-- 10:30 - 12:00 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">10:30</span>
+        <span class="end">12:00</span>
+        <span class="dur">1h30 · execução</span>
+      </div>
+      <div class="block-content">
+        <h3>Execução do pipeline</h3>
+        <p class="block-purpose">Demandas complexas, plataforma e CRM. Demandas simples encaixadas quando chegam.</p>
+        <div class="actions" data-block="execucao1"></div>
+      </div>
+    </div>
+
+    <!-- ALMOÇO -->
+    <div class="block break">
+      <div class="block-time">
+        <span class="start">12:00</span>
+        <span class="end">13:00</span>
+        <span class="dur">pausa</span>
+      </div>
+      <div class="block-content">
+        <span class="break-pill">Almoço</span>
+      </div>
+    </div>
+
+    <div class="section-head" id="tarde">
+      <h2>Tarde</h2>
+      <span class="label">13:00 — 17:00</span>
+    </div>
+
+    <!-- 13:00 - 14:00 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">13:00</span>
+        <span class="end">14:00</span>
+        <span class="dur">1h · segunda leitura</span>
+      </div>
+      <div class="block-content">
+        <h3>Segunda leitura</h3>
+        <p class="block-purpose">Volta ao feed e ao WhatsApp. Verifica o que entrou durante a manhã.</p>
+        <div class="actions" data-block="leitura2"></div>
+      </div>
+    </div>
+
+    <!-- 14:00 - 16:00 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">14:00</span>
+        <span class="end">16:00</span>
+        <span class="dur">2h · trabalho ativo</span>
+      </div>
+      <div class="block-content">
+        <h3>Trabalho ativo no canal</h3>
+        <p class="block-purpose">Bloco em que a Assessora <strong>gera</strong> propostas — não só responde a elas.</p>
+        <div class="actions" data-block="ativo"></div>
+      </div>
+    </div>
+
+    <!-- 16:00 - 17:00 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">16:00</span>
+        <span class="end">17:00</span>
+        <span class="dur">1h · execução cont.</span>
+      </div>
+      <div class="block-content">
+        <h3>Execução · continuação</h3>
+        <p class="block-purpose">Conclui demandas do dia. Acompanha integrações e suporte.</p>
+        <div class="actions" data-block="execucao2"></div>
+      </div>
+    </div>
+
+    <div class="section-head" id="fechamento">
+      <h2>Fechamento</h2>
+      <span class="label">17:00 — 18:00</span>
+    </div>
+
+    <!-- 17:00 - 17:30 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">17:00</span>
+        <span class="end">17:30</span>
+        <span class="dur">30 min · varredura</span>
+      </div>
+      <div class="block-content">
+        <h3>Terceira varredura</h3>
+        <p class="block-purpose">Última passada no feed, WhatsApp, IA e leads.</p>
+        <div class="actions" data-block="varredura3"></div>
+      </div>
+    </div>
+
+    <!-- 17:30 - 18:00 -->
+    <div class="block">
+      <div class="block-time">
+        <span class="start">17:30</span>
+        <span class="end">18:00</span>
+        <span class="dur">30 min · fechamento</span>
+      </div>
+      <div class="block-content">
+        <h3>Fechamento do dia</h3>
+        <p class="block-purpose">Atualiza pipeline próprio. Garante zero pendência de contato.</p>
+        <div class="actions" data-block="fechamento"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- RULES -->
+<section class="rules" id="regras">
+  <div class="rules-inner">
+    <h2>Regras que valem o <span class="accent">dia inteiro</span>.</h2>
+    <p class="rules-sub">Não importa o cliente, não importa o cenário. Estas premissas governam toda a rotina.</p>
+    <div class="rules-list">
+      <div class="rule"><span class="rule-num">01</span><div class="rule-text"><strong>Demanda simples entra na hora.</strong> Ajuste pontual, conferência rápida ou dúvida operacional — resolve e devolve OK, não vira pipeline.</div></div>
+      <div class="rule"><span class="rule-num">02</span><div class="rule-text"><strong>Demanda complexa vira pipeline.</strong> Cadastro de empreendimento, tabela inteira, revisão de CRM, importação grande — entra no quadro com status e prazo.</div></div>
+      <div class="rule"><span class="rule-num">03</span><div class="rule-text"><strong>Métrica norte: propostas.</strong> Se a tarefa não é inegociável e não aumenta propostas na semana, vai para o final da fila.</div></div>
+      <div class="rule"><span class="rule-num">04</span><div class="rule-text"><strong>Personalização por cliente.</strong> Cada cliente tem combinado próprio de canal de entrada e formato — mas a estrutura do dia não muda.</div></div>
+      <div class="rule"><span class="rule-num">05</span><div class="rule-text"><strong>Dia fechado sem pendência.</strong> Nenhum lead, mensagem ou autorização fica sem retorno.</div></div>
+      <div class="rule"><span class="rule-num">06</span><div class="rule-text"><strong>Pipeline interno sempre atualizado.</strong> Recebidas, em execução, em suporte, finalizadas e data de entrega — todo dia ao fechar.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <img src="https://site.dwvapp.com.br/wp-content/uploads/2025/07/cropped-cropped-Prancheta-1@2x-8.png" alt="DWV">
+    <p>Rotina Assessora Nexus · documento operacional interno</p>
+  </div>
+</footer>
+
+<!-- DRAWER -->
+<div class="drawer-overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="d-meta">
+      <div class="d-time" id="d-time">—</div>
+      <div class="d-title" id="d-title">—</div>
+    </div>
+    <button class="drawer-close" id="drawer-close" aria-label="Fechar">✕</button>
+  </div>
+  <div class="drawer-body" id="d-body"></div>
+</aside>
+
+<script>
+// ============ DATA: ATIVIDADES ============
+// Cada atividade tem: id, title, time (do bloco), tag, description, examples, note, source
+const activities = {
+
+  // ====== BLOCO 1: LEITURA MATINAL 08:00–08:30 ======
+  leitura: [
+    {
+      id: "feed",
+      title: "Verificar feed da plataforma",
+      time: "08:00 – 08:30 · Leitura matinal",
+      tag: "Inteligência",
+      priority: true,
+      what: "Acompanhar o timeline em tempo real da plataforma DWV: o que cada corretor fez desde o último ciclo — logins, abertura de materiais, geração de propostas, ações paradas no meio.",
+      details: [
+        "Identificar corretores Ouro/Prata que voltaram a engajar.",
+        "Identificar corretores Bronze que subitamente engajaram (sinal de oportunidade)."
+      ],
+      note: "O feed em tempo real é vantagem competitiva da DWV — a Assessora vê movimentos antes do executivo da incorporadora. Usar isso como inteligência, não só como dashboard."
+    },
+    {
+      id: "wpp",
+      title: "Verificar grupos de WhatsApp",
+      time: "08:00 – 08:30 · Leitura matinal",
+      tag: "Canais",
+      what: "Passar por todos os grupos de WhatsApp dos clientes ativos. Identificar demandas que chegaram desde o último ciclo.",
+      details: [
+        "Alguns clientes centralizam demandas em grupo.",
+        "Outros demandam diretamente para o executivo.",
+        "Outros seguem um fluxo mais próximo com a Assessora."
+      ],
+      note: "Cada cliente tem combinado operacional próprio. O padrão geral existe, mas precisa ser adaptado ao modelo de atendimento de cada um."
+    },
+    {
+      id: "ia",
+      title: "Verificar mensagens atendidas pela IA",
+      time: "08:00 – 08:30 · Leitura matinal",
+      tag: "IA Nexus",
+      what: "Conferir o histórico de atendimentos automáticos da IA Nexus desde o último ciclo. Identificar onde a IA respondeu bem, onde escalou para humano, onde precisou de correção.",
+      details: [
+        "Avaliar a qualidade das respostas automáticas.",
+        "Sinalizar para o suporte técnico quando houver inconsistência."
+      ]
+    },
+    {
+      id: "propostas-leitura",
+      title: "Status das propostas em aberto",
+      time: "08:00 – 08:30 · Leitura matinal",
+      tag: "Métrica norte",
+      priority: true,
+      what: "Verificar todas as propostas em aberto: quais avançaram desde ontem, quais travaram, em quais é preciso intervir hoje.",
+      details: [
+        "Identificar de quem é a trava: do corretor, do executivo da incorporadora ou interna da DWV.",
+        "Marcar para escalação as travas que se repetem."
+      ],
+      note: "Esta é a métrica norte da rotina. Se a Assessora não acompanha propostas, ela não está executando o método Nexus — está fazendo suporte."
+    },
+    {
+      id: "autorizacoes-leitura",
+      title: "Autorizações pendentes",
+      time: "08:00 – 08:30 · Leitura matinal",
+      tag: "Operação",
+      what: "Listar autorizações de venda pendentes para liberação no dia, conforme combinado com cada cliente."
+    },
+    {
+      id: "conversas-pendentes",
+      title: "Conversas e leads pendentes",
+      time: "08:00 – 08:30 · Leitura matinal",
+      tag: "Atendimento",
+      what: "Mapear leads sem atendimento e conversas pendentes que ficaram do dia anterior. Definir prioridade de resposta para o próximo bloco."
+    }
+  ],
+
+  // ====== BLOCO 2: RESPOSTA URGENTE 08:30–09:30 ======
+  resposta: [
+    {
+      id: "responder-ia",
+      title: "Responder mensagens que a IA escalou",
+      time: "08:30 – 09:30 · Resposta urgente",
+      tag: "Prioridade",
+      priority: true,
+      what: "Mensagens que a IA Nexus não conseguiu resolver e deixou em espera para atendimento humano. Prioridade máxima — não pode acumular."
+    },
+    {
+      id: "leads-novos",
+      title: "Responder leads novos sem atendimento",
+      time: "08:30 – 09:30 · Resposta urgente",
+      tag: "CRM",
+      what: "Para todo lead novo: envio de mensagem inicial no chat e organização no CRM com etiquetas padrão e classificação Prata/Bronze inicial.",
+      details: [
+        "Mensagem inicial puxa o corretor para o fluxo do cliente.",
+        "Classificação inicial é baseada em engajamento já existente na plataforma."
+      ]
+    },
+    {
+      id: "liberar-autorizacoes",
+      title: "Liberar autorizações de venda",
+      time: "08:30 – 09:30 · Resposta urgente",
+      tag: "Operação",
+      what: "Realização de aceite e liberações de autorização de venda conforme alinhado com cada cliente.",
+      note: "Caso especial Bach: depois de liberar a tabela, enviar mensagem de aviso via chat E WhatsApp para o corretor."
+    },
+    {
+      id: "encaminhar-quentes",
+      title: "Encaminhar oportunidades quentes ao executivo",
+      time: "08:30 – 09:30 · Resposta urgente",
+      tag: "Inteligência",
+      what: "Quando o feed indica corretor com sinal forte — proposta travada, abertura repetida de material, retomada após inatividade longa, Ouro inativo voltando — sinalizar ao executivo da incorporadora para abordagem imediata.",
+      note: "A Assessora vê o feed antes do executivo. Converter essa vantagem em ação no início do dia maximiza chance de proposta na semana."
+    }
+  ],
+
+  // ====== BLOCO 3: RELATÓRIO DIÁRIO 09:30–10:30 ======
+  relatorio: [
+    {
+      id: "gerar-relatorio",
+      title: "Gerar relatório de compartilhamentos",
+      time: "09:30 – 10:30 · Relatório diário",
+      tag: "Relatório",
+      what: "Compilar o relatório dos corretores que compartilharam material no dia anterior. Esse é o relatório base que vai para gerentes e clientes."
+    },
+    {
+      id: "validar-gerentes",
+      title: "Validação cruzada com gerentes",
+      time: "09:30 – 10:30 · Relatório diário",
+      tag: "Cruzamento",
+      what: "Junto a assistentes comerciais ou responsáveis da operação do cliente, identificar se o corretor que compartilhou já possui atendimento ativo com algum gerente.",
+      details: [
+        "Corretor com atendimento ativo → mantém com o gerente atual.",
+        "Corretor sem responsável → entra na distribuição roleta."
+      ]
+    },
+    {
+      id: "enviar-relatorio",
+      title: "Enviar relatório aos gerentes",
+      time: "09:30 – 10:30 · Relatório diário",
+      tag: "Distribuição",
+      what: "Para clientes mais estruturados, envio diário no privado para cada gerente — listando os corretores que realizaram compartilhamentos.",
+      note: "Para clientes menos estruturados, o envio pode ser em grupo. Ajustar ao combinado com cada cliente."
+    }
+  ],
+
+  // ====== BLOCO 4: EXECUÇÃO 10:30–12:00 ======
+  execucao1: [
+    {
+      id: "demandas-simples",
+      title: "Demandas simples — na hora",
+      time: "10:30 – 12:00 · Execução",
+      tag: "Pipeline",
+      what: "Demandas simples e rápidas que normalmente são executadas na hora, com retorno imediato ao cliente com o OK.",
+      details: [
+        "Alteração pontual de status.",
+        "Ajuste pequeno de tabela.",
+        "Conferência simples de leads.",
+        "Distribuição de carteira.",
+        "Dúvida operacional."
+      ]
+    },
+    {
+      id: "demandas-complexas",
+      title: "Demandas complexas — pipeline",
+      time: "10:30 – 12:00 · Execução",
+      tag: "Pipeline formal",
+      priority: true,
+      what: "Demandas mais completas viram demanda formal no pipeline, com status e prazo.",
+      details: [
+        "Atualização total de tabela de vendas.",
+        "Cadastro de empreendimento.",
+        "Revisão de CRM.",
+        "Importação de leads.",
+        "Ajustes que envolvem suporte técnico."
+      ],
+      note: "Pipeline interno organiza por status: recebidas · em execução · em suporte · finalizadas · data de entrega ou previsão de conclusão."
+    },
+    {
+      id: "alimentar-plataforma",
+      title: "Alimentar a plataforma",
+      time: "10:30 – 12:00 · Execução",
+      tag: "Plataforma",
+      what: "Cadastro e atualização de novidades na plataforma: empreendimentos, stories, materiais comerciais novos. Insumo para os corretores trabalharem."
+    },
+    {
+      id: "atualizar-clientes",
+      title: "Atualizar informações de clientes",
+      time: "10:30 – 12:00 · Execução",
+      tag: "Plataforma",
+      what: "Manter dados de incorporadoras, empreendimentos e condições atualizados conforme mudanças do dia. Cadastro e atualização da base de clientes, corretores e imobiliárias."
+    },
+    {
+      id: "importar-leads",
+      title: "Importar leads no CRM",
+      time: "10:30 – 12:00 · Execução",
+      tag: "CRM",
+      what: "Quando há lista de leads nova (campanha, base externa, evento), importar para o CRM mantendo estrutura de etiquetas e atribuição."
+    },
+    {
+      id: "encarteirar",
+      title: "Encarteirar — etiquetas + classificação",
+      time: "10:30 – 12:00 · Execução",
+      tag: "CRM",
+      what: "Atribuir lead à carteira do gerente, aplicar etiquetas padrão e definir classificação Prata/Bronze inicial baseada em engajamento na plataforma."
+    },
+    {
+      id: "conferir-divergencias",
+      title: "Conferência de dados divergentes",
+      time: "10:30 – 12:00 · Execução",
+      tag: "Qualidade",
+      what: "Cruzar fontes para identificar inconsistências — CRM vs plataforma, tabela vs proposta, status divergentes. Corrigir antes que afete relatório ou cliente."
+    }
+  ],
+
+  // ====== BLOCO 5: SEGUNDA LEITURA 13:00–14:00 ======
+  leitura2: [
+    {
+      id: "feed2",
+      title: "Re-verificar feed",
+      time: "13:00 – 14:00 · Segunda leitura",
+      tag: "Inteligência",
+      what: "Volta ao feed da plataforma. Verifica o que mudou durante a manhã — propostas que mexeram, corretores que entraram, ações que travaram."
+    },
+    {
+      id: "wpp2",
+      title: "Re-verificar grupos de WhatsApp",
+      time: "13:00 – 14:00 · Segunda leitura",
+      tag: "Canais",
+      what: "Passa por todos os grupos de WhatsApp dos clientes. Mapeia novas demandas, mensagens, urgências que entraram pela manhã."
+    },
+    {
+      id: "ia2",
+      title: "Re-verificar mensagens da IA",
+      time: "13:00 – 14:00 · Segunda leitura",
+      tag: "IA Nexus",
+      what: "Confere o que a IA atendeu durante a manhã. Responde escalações novas. Sinaliza para o suporte qualquer comportamento estranho."
+    },
+    {
+      id: "novos-leads-tarde",
+      title: "Novos leads e propostas",
+      time: "13:00 – 14:00 · Segunda leitura",
+      tag: "CRM",
+      what: "Verifica leads que entraram pela manhã e propostas que mexeram. Atualiza prioridades para o bloco de trabalho ativo."
+    }
+  ],
+
+  // ====== BLOCO 6: TRABALHO ATIVO 14:00–16:00 ======
+  ativo: [
+    {
+      id: "cadencia-tier",
+      title: "Cadência ativa por tier",
+      time: "14:00 – 16:00 · Trabalho ativo",
+      tag: "Gera propostas",
+      priority: true,
+      what: "Contato direto com corretores Ouro/Prata/Seleto previstos para o dia. Este é o bloco em que a Assessora gera propostas — não só responde a elas.",
+      details: [
+        "Ouro: corretor que já vendeu o produto da incorporadora-cliente.",
+        "Prata: corretor engajado, próximo da venda.",
+        "Seleto: corretor com venda confirmada na plataforma DWV em qualquer incorporadora.",
+        "Bronze: cadência via massa (email/disparo programado) — não exige toque humano direto."
+      ],
+      note: "A classificação Ouro/Prata/Bronze não é só etiqueta de CRM. É ritmo de ação. Quem é Ouro tem cadência diferente de quem é Bronze."
+    },
+    {
+      id: "atender-iniciais",
+      title: "Atender corretores em contato inicial",
+      time: "14:00 – 16:00 · Trabalho ativo",
+      tag: "Atendimento especial",
+      what: "Para clientes que pedem atendimento especial (caso Bach com Rafael), a Assessora faz contato inicial com corretor novo, dá suporte e acompanha até o agendamento de reunião com o responsável da incorporadora."
+    },
+    {
+      id: "classificar",
+      title: "Aplicar / atualizar classificação Ouro/Prata/Bronze",
+      time: "14:00 – 16:00 · Trabalho ativo",
+      tag: "Base",
+      what: "Categorização contínua da base por engajamento na plataforma. Para corretor ainda não classificado, definir tier inicial com base no histórico observado.",
+      details: [
+        "Clientes com base já classificada: Bach, NF, Sorriso.",
+        "Cliente em andamento: J.A Russi."
+      ],
+      note: "Identificação e classificação é trabalho contínuo. Toda nova incorporadora-cliente passa por diagnóstico de base nos primeiros 30 dias."
+    },
+    {
+      id: "identificar-base",
+      title: "Identificar base de corretores",
+      time: "14:00 – 16:00 · Trabalho ativo",
+      tag: "Base",
+      what: "Separar e compartilhar em média 30 corretores por incorporadora — nome, telefone, imobiliária — para validação com gerentes.",
+      details: [
+        "Validar se os gerentes já atendem esses corretores.",
+        "Após retorno, atualizar no CRM com definição de carteira, etiquetas padrão e classificação Prata/Bronze."
+      ],
+      note: "Exemplo real: na operação da Sorriso, a base inicial possuía aproximadamente 1.800 corretores e atualmente restam cerca de 600 para identificação e validação."
+    },
+    {
+      id: "conferir-propostas",
+      title: "Conferência de propostas",
+      time: "14:00 – 16:00 · Trabalho ativo",
+      tag: "Métrica norte",
+      what: "Conferir cada proposta gerada — dados, condições, alinhamento com a tabela vigente. Sinalizar inconsistências antes de avançar."
+    },
+    {
+      id: "oportunidades-paradas",
+      title: "Análise de oportunidades sem movimentação",
+      time: "14:00 – 16:00 · Trabalho ativo",
+      tag: "CRM",
+      what: "Identificar oportunidades paradas no funil e definir quem é responsável por mover — executivo da incorporadora, corretor ou a própria Assessora.",
+      details: [
+        "Oportunidades paradas há mais de 5 dias entram em destaque.",
+        "Status divergentes entre CRM e plataforma também precisam ser tratados."
+      ]
+    }
+  ],
+
+  // ====== BLOCO 7: EXECUÇÃO CONT. 16:00–17:00 ======
+  execucao2: [
+    {
+      id: "pipeline-cont",
+      title: "Concluir demandas do pipeline",
+      time: "16:00 – 17:00 · Execução cont.",
+      tag: "Pipeline",
+      what: "Retomar e fechar as demandas do pipeline iniciadas na manhã. Atualizar status. Garantir que nada do dia fica em aberto sem motivo."
+    },
+    {
+      id: "integracoes",
+      title: "Acompanhar integrações WhatsApp / IA",
+      time: "16:00 – 17:00 · Execução cont.",
+      tag: "Técnico",
+      what: "Monitorar saúde das integrações de WhatsApp e IA Nexus. Identificar quebras antes que afetem a operação do cliente."
+    },
+    {
+      id: "suporte",
+      title: "Contato com suporte técnico DWV",
+      time: "16:00 – 17:00 · Execução cont.",
+      tag: "Técnico",
+      what: "Contato frequente com o suporte técnico para correção de inconsistências e melhorias operacionais — principalmente relacionadas à IA Nexus.",
+      note: "A Assessora intermedia entre cliente e produto. Não é o cliente quem abre ticket — é a Assessora que carrega essa ponte."
+    },
+    {
+      id: "bi",
+      title: "Análise de BI",
+      time: "16:00 – 17:00 · Execução cont.",
+      tag: "Dados",
+      what: "Geração e análise de relatórios via BI. Identificar padrões na operação do cliente que justifiquem ações estratégicas."
+    }
+  ],
+
+  // ====== BLOCO 8: TERCEIRA VARREDURA 17:00–17:30 ======
+  varredura3: [
+    {
+      id: "varredura-final",
+      title: "Última passada · feed + WhatsApp + IA + leads",
+      time: "17:00 – 17:30 · Terceira varredura",
+      tag: "Garantia",
+      priority: true,
+      what: "Última passada do dia em todas as fontes de entrada. Garante que nenhuma mensagem, lead ou autorização urgente fica para amanhã.",
+      details: [
+        "Feed da plataforma.",
+        "Grupos de WhatsApp dos clientes.",
+        "Mensagens escaladas pela IA.",
+        "Leads sem atendimento.",
+        "Autorizações de venda pendentes."
+      ]
+    }
+  ],
+
+  // ====== BLOCO 9: FECHAMENTO 17:30–18:00 ======
+  fechamento: [
+    {
+      id: "atualizar-pipeline",
+      title: "Atualizar pipeline próprio",
+      time: "17:30 – 18:00 · Fechamento",
+      tag: "Organização",
+      what: "Atualizar o quadro próprio com status de cada demanda, próxima etapa e prazo previsto.",
+      details: [
+        "Recebidas.",
+        "Em execução.",
+        "Em suporte.",
+        "Finalizadas.",
+        "Data de entrega ou previsão de conclusão."
+      ],
+      note: "Sem pipeline atualizado, demandas se perdem entre dias e a cobrança do cliente fica sem rastro."
+    },
+    {
+      id: "zero-pendencia",
+      title: "Fechar o dia sem pendência",
+      time: "17:30 – 18:00 · Fechamento",
+      tag: "Princípio",
+      priority: true,
+      what: "Nenhum lead, mensagem ou autorização fica sem retorno no dia. Esse é o princípio operante da rotina — termina o dia sem pendência de contato.",
+      note: "Quando a Assessora termina o dia com pendências, o cliente percebe na manhã seguinte. A reputação da Assessoria Nexus depende disso."
+    }
+  ]
+};
+
+// ============ RENDER ============
+function renderBlock(blockKey){
+  const container = document.querySelector(`.actions[data-block="${blockKey}"]`);
+  if(!container) return;
+  const items = activities[blockKey] || [];
+  container.innerHTML = items.map(act => `
+    <button class="action" data-id="${act.id}" data-block="${blockKey}">
+      <span class="a-title">${act.title}</span>
+      <span class="a-tag ${act.priority ? 'priority' : ''}">${act.tag}</span>
+    </button>
+  `).join('');
+}
+
+Object.keys(activities).forEach(renderBlock);
+
+// ============ DRAWER ============
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+const drawerClose = document.getElementById('drawer-close');
+const dTime = document.getElementById('d-time');
+const dTitle = document.getElementById('d-title');
+const dBody = document.getElementById('d-body');
+
+function openDrawer(blockKey, id){
+  const item = (activities[blockKey] || []).find(a => a.id === id);
+  if(!item) return;
+  dTime.textContent = item.time;
+  dTitle.textContent = item.title;
+
+  let html = `<div class="section-title">O que fazer</div><p>${item.what}</p>`;
+  if(item.details && item.details.length){
+    html += `<div class="section-title">Como</div><ul>${item.details.map(d => `<li>${d}</li>`).join('')}</ul>`;
+  }
+  if(item.note){
+    html += `<div class="note"><strong>Atenção · </strong>${item.note}</div>`;
+  }
+  html += `<div class="source">Fonte · descrição operacional Nexus</div>`;
+
+  dBody.innerHTML = html;
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+  drawer.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer(){
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+  drawer.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.action');
+  if(btn){
+    openDrawer(btn.dataset.block, btn.dataset.id);
+    return;
+  }
+});
+
+overlay.addEventListener('click', closeDrawer);
+drawerClose.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closeDrawer();
+});
+
+// fade-in blocks
+document.querySelectorAll('.block').forEach((el, i) => {
+  el.classList.add('fade-in');
+  el.style.animationDelay = (i * 60) + 'ms';
+});
+</script>
+</body>
+</html>
